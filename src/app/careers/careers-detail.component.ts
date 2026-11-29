@@ -2,7 +2,7 @@ import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { map } from 'rxjs';
-import { ABOUT_COMPANY, applyHref, jobBySlug, jobMeta } from './jobs';
+import { applyHref, jobBySlug, jobMeta } from './jobs';
 
 /** One role's page, /careers/<slug>, drawn from jobs.ts. An unknown slug goes back to the Careers section. */
 @Component({
@@ -22,11 +22,6 @@ import { ABOUT_COMPANY, applyHref, jobBySlug, jobMeta } from './jobs';
             </div>
             <a class="action primary shrink-0" [href]="apply()">Apply now<span class="action__cap" aria-hidden="true"><span class="arrow"></span></span></a>
           </header>
-
-          <section class="job-section">
-            <h2>About the company</h2>
-            <div class="job-prose">@for (p of company; track $index) { <p>{{ p }}</p> }</div>
-          </section>
 
           <section class="job-section">
             <h2>About the role</h2>
@@ -78,7 +73,6 @@ export class CareersDetailComponent {
   private readonly slug = toSignal(inject(ActivatedRoute).paramMap.pipe(map(p => p.get('slug'))));
   readonly job = computed(() => jobBySlug(this.slug() ?? null));
   readonly apply = computed(() => { const j = this.job(); return j ? applyHref(j) : ''; });
-  readonly company = ABOUT_COMPANY;
   readonly meta = jobMeta;
   readonly isLead = (item: unknown): item is { lead: string; text: string } => typeof item === 'object' && item !== null;
 

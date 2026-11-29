@@ -852,9 +852,11 @@ html.dialog-open { overflow: hidden; }
    next free tile, so the list grows evenly in both columns. Tiles in a row share one height, and "View role"
    sits at each tile's bottom, so the links line up. Hover: the tile lifts (.lift), the title turns accent,
    "View role" draws its underline, the arrow nudges 3px, as the hero's briefing cards do. */
-.roles-block { margin-top: 96px; }
+/* Spacing: intro → roles 64 (a group inside the section, so less than the section's 120 padding), label →
+   tiles 24, tile padding 24, title → details 8. "Open roles" is a step above the tile titles (24 vs 20px). */
+.roles-block { margin-top: 64px; }
 .roles-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
-.roles-head h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
+.roles-head h3 { font-size: 1.5rem; line-height: 1.3; font-weight: 500; }
 .roles-head .micro { color: var(--ink-3); }
 .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .role-card {
@@ -868,6 +870,14 @@ html.dialog-open { overflow: hidden; }
 .role-card:hover .text-link { background-size: 100% 1px; }
 .role-card:hover .arrow { transform: translateX(3px); }
 @media (max-width: 767px) { .roles { grid-template-columns: 1fr; gap: 16px; } }
+/* Short laptop screens (under 820px tall, e.g. 1366x768 or 1920x1080 at 125% scaling): sections keep less air
+   above and below (56 instead of 120), so a section reached from the nav fits the screen whole: Careers shows
+   its heading through both tiles. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .chapter { padding-block: 56px; }
+  .roles-block { margin-top: 40px; }
+  .careers-body { gap: 16px; }
+}
 .role-meta { display: flex; flex-wrap: wrap; column-gap: 8px; color: var(--ink-3); }
 .role-meta span { white-space: nowrap; } /* lines break between items, never inside "AI-assisted EDA" */
 .role-meta span:not(:last-child)::after { content: "·"; margin-left: 8px; }
@@ -1040,7 +1050,7 @@ main { min-height: 100vh; min-height: 100svh; }
   .faq-aside { position: static; }
   .stats { grid-template-columns: 1fr; margin-top: 48px; }
   .stats > div, .stats > div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .roles-block { margin-top: 64px; }
+  .roles-block { margin-top: 48px; }
   .founders, .advisors { grid-template-columns: 1fr; }
   .person { display: grid; grid-template-columns: 112px 1fr; gap: 0 20px; }
   .person .photo { width: 112px; height: 112px; margin-bottom: 0; grid-row: span 3; }

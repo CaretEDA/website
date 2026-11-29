@@ -18,13 +18,6 @@ export interface Job {
   preferred: string[];
 }
 
-/** Shared by every role page. */
-export const ABOUT_COMPANY = [
-  'Semiconductors are becoming the foundation of every major technological leap, from AI to energy to autonomy. The chip design community is at a rare inflection point: decades of incremental progress are giving way to AI-native workflows, open ecosystems, and open-source EDA that has matured across simulation, logic synthesis, physical design and verification.',
-  "The next step in productivity won't come from isolated tools. It will come from end-to-end, AI-first design systems that learn your flow, protect your IP, scale with your team, and shorten the path from idea to silicon. That belief is why CaretEDA exists.",
-  'We are an agentic-first organization, bringing agentic AI to EDA. We are 100% hands-on, and we measure success by how many customers we make successful.',
-];
-
 export const JOBS: Job[] = [
   {
     slug: 'staff-software-engineer-eda-product-engineering',

@@ -97,7 +97,14 @@ const routes = [
     desc: 'Nithya Raghavan and Sridhar Narayanan join as Technical Advisors, bringing deep EDA knowledge and extensive chip design expertise to CaretEDA’s agentic chip design platform.',
     image: DEFAULT_IMAGE,
   },
-  // Job pages: pre-rendered so they answer HTTP 200 (not GitHub Pages' 404 fallback) and match sitemap.xml
+  // Job pages: pre-rendered so they answer HTTP 200 (not GitHub Pages' 404 fallback) and match sitemap.xml.
+  // Keep in step with src/app/careers/jobs.ts: a role missing here is a 404 for search engines.
+  {
+    path: 'careers/staff-software-engineer-eda-product-engineering',
+    title: 'Staff Software Engineer, EDA Product Engineering',
+    desc: "We're looking for hands-on engineers who know chip design workflows and can turn a real design bottleneck into a tool that engineers use.",
+    image: DEFAULT_IMAGE,
+  },
   {
     path: 'careers/senior-hardware-engineer',
     title: 'Senior Hardware Design & Verification Engineer',
@@ -117,11 +124,12 @@ const routes = [
 const escapeAttr = (s) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function buildHtml(tpl, { title, desc, url, image }) {
+function buildHtml(tpl, { title, desc, url, canonical, image }) {
   const t = escapeAttr(title);
   const d = escapeAttr(desc);
   return tpl
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${t} | CaretEDA</title>`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${t}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${d}$2`)
@@ -137,7 +145,10 @@ let count = 0;
 for (const r of routes) {
   const url = `${BASE}/${r.path}`;
   const image = `${BASE}/${r.image}`;
-  const html = buildHtml(template, { title: r.title, desc: r.desc, url, image });
+  // Canonical: a real page (blogs/…, news/…, careers/…) is its own official URL. A section shortcut
+  // (/about, /blogs …) opens the home page at that section, so its official URL is the home page.
+  const canonical = r.path.includes('/') ? url : `${BASE}/`;
+  const html = buildHtml(template, { title: r.title, desc: r.desc, url, canonical, image });
   const dir = join(DIST, r.path);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);

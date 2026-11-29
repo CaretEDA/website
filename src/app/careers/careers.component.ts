@@ -18,20 +18,19 @@ import { JOBS, jobMeta } from './jobs';
         <div>
           <div class="careers-body">
             <p>
-              Semiconductors are becoming the foundation of every major technological leap, from AI to energy to autonomy.
-              The chip design community is at a rare inflection point: decades of incremental progress are giving way to
-              AI-native workflows, open ecosystems, and open-source EDA that has matured across simulation, logic synthesis,
-              physical design and verification.
+              Semiconductors are becoming the foundation of every major technological leap &#8212; from AI to energy to autonomy.
+              The chip design community is standing at a rare inflection point, where decades of incremental progress are giving
+              way to a new era shaped by AI-native workflows, open ecosystems, and open-source EDA which has matured into a
+              powerful force across simulation, logic synthesis, physical design, and verification.
             </p>
             <p>
-              The next step in productivity won't come from isolated tools. It will come from end-to-end, AI-first design
-              systems that learn your flow, protect your IP, scale with your team, and shorten the path from idea to silicon.
-              That belief is why CaretEDA exists.
+              But the next wave of exponential productivity acceleration won't come from isolated tools. It will come from
+              end-to-end, AI-first design systems that learn your flow, protect your IP, scale with your team, and continuously
+              accelerate the path from idea to silicon. That belief is the North Star behind CaretEDA.
             </p>
             <p>
-              We are an agentic-first organization, bringing agentic AI to EDA, and we measure success by how many customers
-              we make successful. If no open role fits but you believe you can contribute, send your resume with a note to
-              <a href="mailto:careers@careteda.com" class="text-link">careers&#64;careteda.com</a>.
+              We are an Agentic-first organization and full believers in bringing the power of agentic AI to EDA. We are 100%
+              hands-on. And we measure success in the only way that matters: how many customers we make successful.
             </p>
           </div>
 
