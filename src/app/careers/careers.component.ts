@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { JOBS, jobMeta } from './jobs';
 
 @Component({
   selector: 'app-careers',
@@ -7,6 +8,7 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule],
   template: `
     <section class="chapter">
+      <div>
       <div class="careers-grid">
         <div class="head">
           <h2>Careers</h2>
@@ -33,18 +35,33 @@ import { RouterModule } from '@angular/router';
             </p>
           </div>
 
-          <a class="role-card lift" [routerLink]="['/careers', 'senior-hardware-engineer']">
-            <div>
-              <h3>Senior Hardware Design &amp; Verification Engineer</h3>
-              <p class="micro">Bengaluru, India</p>
-              <div class="tags"><span>Customer-facing</span><span>RTL + simulation</span><span>AI-assisted EDA</span></div>
-            </div>
-            <span class="action primary shrink-0">View role <span class="arrow" aria-hidden="true"></span></span>
-          </a>
         </div>
+      </div>
+
+      <!-- Open roles: tiles in a full-width grid under the intro, two to a row (one on phones), so more roles
+           fill rows evenly instead of stacking down one side. Data: careers/jobs.ts. -->
+      <div class="roles-block">
+        <div class="roles-head">
+          <h3>Open roles</h3>
+          <span class="micro tabular">{{ jobs.length }}</span>
+        </div>
+        <ul class="roles">
+          @for (job of jobs; track job.slug) {
+            <li>
+              <a class="role-card lift" [routerLink]="['/careers', job.slug]">
+                <span class="role-card__title">{{ job.title }}</span>
+                <span class="micro role-meta">@for (m of meta(job); track m) { <span>{{ m }}</span> }</span>
+                <span class="text-link role-card__more">View role <span class="arrow" aria-hidden="true"></span></span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
       </div>
     </section>
   `
 })
 export class CareersComponent {
+  readonly jobs = JOBS;
+  readonly meta = jobMeta;
 }

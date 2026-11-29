@@ -60,7 +60,6 @@ const TRACES = [
   'M120 192V140L136 124',
 ];
 const PADS: [number, number, number][] = [[96, 116, 3], [40, 224, 3], [184, 48, 3], [136, 124, 3], [152, 72, 2.5]];
-
 const ease = (k: number, dt: number) => 1 - Math.exp(-k * dt);
 type Box = { l: number; t: number; r: number; b: number };   // document coordinates
 

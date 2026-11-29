@@ -848,10 +848,29 @@ html.dialog-open { overflow: hidden; }
 /* Careers */
 .careers-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; align-items: start; }
 .careers-body { display: grid; gap: 20px; font-size: 1.0625rem; line-height: 1.647; color: var(--ink-2); }
-.role-card { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 40px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--page); }
-.role-card h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.tags span { font: 400 0.8125rem/1.333 var(--mono); color: var(--ink-2); padding: 4px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+/* Open roles: tiles in a full-width grid under the intro, two to a row (one on phones). A new role fills the
+   next free tile, so the list grows evenly in both columns. Tiles in a row share one height, and "View role"
+   sits at each tile's bottom, so the links line up. Hover: the tile lifts (.lift), the title turns accent,
+   "View role" draws its underline, the arrow nudges 3px, as the hero's briefing cards do. */
+.roles-block { margin-top: 96px; }
+.roles-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+.roles-head h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
+.roles-head .micro { color: var(--ink-3); }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.role-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; padding: 24px;
+  color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--page);
+}
+.role-card__title { font-size: 1.25rem; line-height: 1.4; font-weight: 500; text-wrap: balance; transition: color var(--fast) var(--ease); }
+.role-card__more { margin-top: auto; padding-top: 16px; font-size: 0.9375rem; }
+.role-card .arrow { transition: transform var(--fast) var(--ease); }
+.role-card:hover .role-card__title { color: var(--accent-ink); }
+.role-card:hover .text-link { background-size: 100% 1px; }
+.role-card:hover .arrow { transform: translateX(3px); }
+@media (max-width: 767px) { .roles { grid-template-columns: 1fr; gap: 16px; } }
+.role-meta { display: flex; flex-wrap: wrap; column-gap: 8px; color: var(--ink-3); }
+.role-meta span { white-space: nowrap; } /* lines break between items, never inside "AI-assisted EDA" */
+.role-meta span:not(:last-child)::after { content: "·"; margin-left: 8px; }
 
 /* Careers detail: same system as the home page — hairline sections, ink headings, neutral bullets */
 .job { padding: 112px 0 96px; background: transparent; } /* same top as blog and news articles */
@@ -872,6 +891,7 @@ html.dialog-open { overflow: hidden; }
 .job-groups { display: grid; gap: 32px; }
 .job-list { display: grid; gap: 8px; padding-left: 20px; list-style: disc; font-size: 1.125rem; line-height: 1.7; color: var(--ink-2); max-width: 38em; }
 .job-list li::marker { color: var(--ink-3); }
+.job-list strong { font-weight: 500; color: var(--ink); } /* the lead of a long point, so the list scans by its leads */
 .job-quals { display: grid; grid-template-columns: 1fr; gap: 40px; } /* one reading column, like an article */
 .job-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 16px; padding: 28px 32px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
 .job-cta p { font-size: 1.125rem; line-height: 1.556; font-weight: 500; }
@@ -1020,7 +1040,7 @@ main { min-height: 100vh; min-height: 100svh; }
   .faq-aside { position: static; }
   .stats { grid-template-columns: 1fr; margin-top: 48px; }
   .stats > div, .stats > div + div { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .role-card { flex-direction: column; align-items: flex-start; }
+  .roles-block { margin-top: 64px; }
   .founders, .advisors { grid-template-columns: 1fr; }
   .person { display: grid; grid-template-columns: 112px 1fr; gap: 0 20px; }
   .person .photo { width: 112px; height: 112px; margin-bottom: 0; grid-row: span 3; }

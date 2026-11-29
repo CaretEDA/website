@@ -5,6 +5,7 @@ import { App } from './app';
 import { BLOG_POSTS } from './blog/blog-posts';
 import { filterByRange } from './shared/date-filter';
 import { NEWS_ITEMS } from './news/news-items';
+import { JOBS } from './careers/jobs';
 import { PRESS_FEATURE } from './home/press';
 import { THEME_KEY, ThemeService } from './shared/theme.service';
 
@@ -117,6 +118,28 @@ describe('Scrolling homepage', () => {
     expect(page.querySelector('#news-list .news-card h3')?.textContent?.trim()).toBe(NEWS_ITEMS[0].title);
     expect(page.querySelector('.event-strip')).toBeNull();
     expect(page.querySelector('app-home')?.textContent).not.toContain('SEMICON India 2026');
+  });
+
+  it('lists every open role and opens each role page from jobs.ts', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
+    const cards = [...page.querySelectorAll<HTMLAnchorElement>('#careers .role-card')];
+    expect(cards.map(c => c.getAttribute('href'))).toEqual(JOBS.map(j => '/careers/' + j.slug));
+    for (const job of JOBS) {
+      await router.navigateByUrl('/careers/' + job.slug);
+      await fixture.whenStable();
+      expect(page.querySelector('.job h1')?.textContent?.trim()).toBe(job.title);
+      const apply = page.querySelector<HTMLAnchorElement>('.job-head .action')!.getAttribute('href')!;
+      expect(decodeURIComponent(apply)).toBe('mailto:careers@careteda.com?subject=Application - ' + job.title);
+      expect(page.querySelectorAll('.job-quals li').length).toBe(job.required.length + job.preferred.length);
+    }
+    // An unknown role goes back to the Careers section
+    await router.navigateByUrl('/careers/no-such-role');
+    await fixture.whenStable();
+    expect(router.url).toBe('/#careers');
   });
 
   it('keeps "Schedule a demo" on the homepage', async () => {
