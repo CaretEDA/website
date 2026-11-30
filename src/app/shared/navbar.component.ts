@@ -12,7 +12,7 @@ import { ThemeService } from './theme.service';
     <header class="mast" [class.away]="hidden() && !menuOpen()">
       <div class="wrap mast-row">
         <a class="brand" routerLink="/" fragment="home" (click)="close()" aria-label="CaretEDA home">
-          <img src="assets/careteda-logo-64.png" alt="" width="32" height="32"><span>CaretEDA</span>
+          <img src="assets/careteda-logo-64.png" alt="" width="36" height="36"><span>CaretEDA</span>
         </a>
         <nav class="main-links" aria-label="Primary">
           @for (item of primary; track item.id) {

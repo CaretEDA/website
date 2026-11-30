@@ -186,8 +186,9 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .mast.away:not(:has(:focus-visible)) { transform: translateY(-102%); }
 .mast-row, .mast-actions, .main-links, .brand, .actions, .footer-row { display: flex; align-items: center; }
 .mast-row { height: 64px; justify-content: space-between; gap: 24px; }
-.brand { gap: 8px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--ink); }
-.brand img { height: 32px; width: 32px; border-radius: 6px; } /* logo kept as-is */
+.brand { gap: 10px; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--ink); }
+/* Logo kept as-is, at the nav controls' 36px height so the row shares one line; the radius scales with it (32:6 → 36:7) */
+.brand img { height: 36px; width: 36px; border-radius: 7px; }
 .main-links { gap: 4px; }
 .main-links a {
   position: relative; display: inline-flex; align-items: center; gap: 8px;
@@ -216,7 +217,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 /* Startup program: same words-only treatment and drawn underline as the main links */
 .nav-quiet { position: relative; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); padding: 0 12px; height: 36px; display: inline-flex; align-items: center; border-radius: 8px; transition: color var(--fast) var(--ease), transform 200ms var(--ease); }
 .nav-contact {
-  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px;
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; white-space: nowrap;
   background: var(--invert); color: var(--invert-ink); font-size: 0.9375rem; font-weight: 500;
   transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
 }
@@ -434,7 +435,7 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   border-bottom: 1px solid var(--line); font: 400 0.8125rem/1.333 var(--mono); color: var(--ink-3);
 }
 .spec-head span:first-child { color: var(--ink-2); }
-/* The spec itself: plain prose in the plate's secondary ink. The terms specification interpretation
+/* The spec itself: plain prose in the plate's secondary ink. The terms the specification stage
    picks out (component, width, depth, flags, the constraint) are coloured as the state of stage 01.
    Light theme: the site's one accent, lightened for the dark card (#60a5fa, 7.6:1), so the terms join the
    blue headline line, the primary button and the track (taste + unslop judges). Dark theme: emerald. */
@@ -457,12 +458,12 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-ink) 45%, transparent);
   opacity: 0; pointer-events: none;
 }
-.stages li { position: relative; display: grid; gap: 2px; padding-top: 20px; }
+.stages li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 16px; } /* number first, on one row under the dots; the label hangs below at the same 4px gap, so a two-line label never moves a number */
 .stages li::before {
   content: ""; position: absolute; top: 0; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
   border-radius: 50%; background: var(--accent-ink); border: 1.5px solid var(--accent-ink);
 }
-.stages b { font-size: 0.8125rem; line-height: 1.385; font-weight: 500; color: var(--ink); padding-inline: 4px; }
+.stages b { font-size: 0.8125rem; line-height: 1.385; font-weight: 500; color: var(--ink); padding-inline: 4px; text-wrap: balance; }
 .stages span { font: 400 0.8125rem/1.333 var(--mono); color: var(--ink-3); }
 
 .chip-stage { position: relative; display: grid; place-items: center; min-height: 200px; }
@@ -987,10 +988,10 @@ main { min-height: 100vh; min-height: 100svh; }
    lights as it passes, at 500, 700, 900 and 1100ms; as each stage lights, one layer of the chip lands
    in lockstep: each layer starts the moment the signal reaches its stage and is done in 200ms, as the
    signal reaches the next one (once; done at 1.3s).
-   1 Specification interpretation → the package drops onto the board
+   1 Specification                → the package drops onto the board
    2 RTL generation               → the silicon die appears in it
-   3 Verification planning        → the routing grid sweeps across the die
-   4 Netlist refinement           → the pins extend out; the chip is complete
+   3 Functional verification      → the routing grid sweeps across the die
+   4 Netlist                      → the pins extend out; the chip is complete
    Transform, opacity and clip only. Under reduced motion all of it simply stands (see the motion block). */
 .stages::before { animation: track-fill 600ms linear 500ms backwards; }
 .stages::after { animation: signal-run 600ms linear 500ms; }
@@ -1009,7 +1010,7 @@ main { min-height: 100vh; min-height: 100svh; }
 .hero-copy > h1 { animation-name: rise-y; }
 @keyframes rise-y { from { translate: 0 10px; } }
 @keyframes node-on { from { background: var(--card); scale: 0.6; } }
-/* Stage 01 (specification interpretation) lights at 500ms: in that same 200ms step the spec's key terms
+/* Stage 01 (specification) lights at 500ms: in that same 200ms step the spec's key terms
    are picked out one after another (30ms apart), as the package lands. */
 .spec-text em { animation: tok-in 160ms var(--ease) backwards; }
 .spec-text em:nth-of-type(1) { animation-delay: 500ms; }
@@ -1057,7 +1058,7 @@ main { min-height: 100vh; min-height: 100svh; }
   .person .bio, .person-links { grid-column: 1 / -1; }
   .contact-grid { display: block; }
   .contact-grid > div { margin-top: 24px; }
-  #news-list { grid-template-columns: 1fr; }
+  #news-list { grid-template-columns: minmax(0, 1fr); } /* minmax(0, …): a long word can't push a card past the screen */
   .job-cta .action { width: 100%; height: auto; min-height: 48px; padding-block: 12px; white-space: normal; text-align: center; } /* the email CTA wraps instead of overflowing */
   .job-head, .job-cta { flex-direction: column; align-items: flex-start; }
   .job-quals { grid-template-columns: 1fr; gap: 40px; }
@@ -1065,6 +1066,8 @@ main { min-height: 100vh; min-height: 100svh; }
 @media (max-width: 480px) {
   :root { --gutter: 16px; }
   .mast-row { height: 56px; }
+  .mast .brand { gap: 8px; font-size: 1.0625rem; } /* phones: the denser header keeps the original 32px logo, so "Contact us" stays on one line */
+  .mast .brand img { width: 32px; height: 32px; border-radius: 6px; }
   .menu-panel { inset: 56px 0 auto; }
   .hero { padding-top: 96px; }
   .hero-intro, .lede { font-size: 1.125rem; line-height: 1.556; }
@@ -1075,6 +1078,10 @@ main { min-height: 100vh; min-height: 100svh; }
   .stages::before, .stages::after { display: none; }
   .stages b { font-size: 0.8125rem; line-height: 1.385; }
   .flow-plate figcaption span:nth-child(2) { display: none; }
+}
+@media (max-width: 360px) {
+  .mast-actions { gap: 4px; } /* the narrowest phones (320): logo, theme, Contact us and menu fit one row */
+  .nav-contact { padding: 0 12px; }
 }
 /* Reduced motion: nothing moves; disclosures keep a short fade so new content still reads as new */
 @media (prefers-reduced-motion: reduce) {

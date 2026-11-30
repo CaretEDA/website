@@ -27,8 +27,8 @@ import { RouterModule } from '@angular/router';
             </p>
             <p>
               Our platform delivers an AI-native design environment that acts as a force multiplier for scarce
-              engineering talent. It handles specification interpretation, RTL generation, verification planning
-              and netlist refinement within a single, auditable flow.
+              engineering talent. It handles specification, RTL generation, functional verification
+              and netlist within a single, auditable flow.
             </p>
             <p>
               Our <strong class="text-ink">Tool Optionality</strong> pillar means we integrate with the tools

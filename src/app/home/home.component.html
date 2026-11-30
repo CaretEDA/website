@@ -14,20 +14,20 @@
         <li><b>On your premises</b> · your IP stays yours</li>
       </ul>
     </div>
-    <!-- Spec → chip. Step names are the four the live About section lists. -->
-    <figure class="flow-plate on-night" aria-label="Illustration: a natural-language specification goes through specification interpretation, RTL generation, verification planning and netlist refinement to a silicon-ready netlist">
+    <!-- Spec → chip: the four stages of the flow. -->
+    <figure class="flow-plate on-night" aria-label="Illustration: a natural-language specification goes through specification, RTL generation, functional verification and netlist stages to a silicon-ready netlist">
       <div class="spec-card" aria-hidden="true">
         <div class="spec-head"><span>Specification</span><span>Natural language</span></div>
         <!-- The spec behind the sync_fifo.sv module shown in the "From 160 Gates a Day to Verified Gates"
              blog hero (WIDTH = 32, DEPTH = 16, push/pop, "never overflow"), written as the request that
-             produced it. The highlighted terms are what specification interpretation picks out. -->
+             produced it. The highlighted terms are what the specification stage picks out. -->
         <p class="spec-text">Design a <em>synchronous FIFO</em>, <em>32 bits</em> wide and <em>16 entries</em> deep, with push and pop. Flag <em>full</em> and <em>empty</em>, and <em>never overflow</em>.</p>
       </div>
       <ol class="stages" aria-hidden="true">
-        <li><b>Specification interpretation</b><span>01</span></li>
-        <li><b>RTL generation</b><span>02</span></li>
-        <li><b>Verification planning</b><span>03</span></li>
-        <li><b>Netlist refinement</b><span>04</span></li>
+        <li><span>01</span><b>Specification</b></li>
+        <li><span>02</span><b>RTL generation</b></li>
+        <li><span>03</span><b>Functional verification</b></li>
+        <li><span>04</span><b>Netlist</b></li>
       </ol>
       <div class="chip-stage" aria-hidden="true">
         <div class="chip"><div class="pkg"><div class="die"></div></div></div>
