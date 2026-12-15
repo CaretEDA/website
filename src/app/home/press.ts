@@ -7,10 +7,11 @@ export interface PressItem { source: string; title: string; href: string; action
 
 export const PRESS: PressItem[] = [
   {
-    source: 'YouTube · Chai and Chips',
+    // CaretEDA's own LinkedIn post about the episode (it links the YouTube video)
+    source: 'LinkedIn · Chai and Chips',
     title: 'The Business of AI in Chip Design ft. CaretEDA, Part 1',
-    href: 'https://www.youtube.com/watch?v=82-SNqTspkE',
-    action: 'Watch on YouTube',
+    href: 'https://www.linkedin.com/posts/careteda_vlsi-semiconductors-chipdesign-activity-7538534107551580160-dgQ-',
+    action: 'View on LinkedIn',
   },
   {
     source: 'EE Herald · Future Watch',
