@@ -6,7 +6,7 @@ import { BLOG_POSTS } from './blog/blog-posts';
 import { filterByRange } from './shared/date-filter';
 import { NEWS_ITEMS } from './news/news-items';
 import { JOBS } from './careers/jobs';
-import { PRESS_FEATURE } from './home/press';
+import { PRESS, PRESS_IN_HERO } from './home/press';
 import { THEME_KEY, ThemeService } from './shared/theme.service';
 
 describe('Scrolling homepage', () => {
@@ -108,12 +108,18 @@ describe('Scrolling homepage', () => {
     const rail = page.querySelector('.hero .briefing');
     expect(rail).toBeTruthy();
     const cards = [...rail!.querySelectorAll<HTMLAnchorElement>('a.brief')];
-    expect(cards.length).toBe(3);
+    const press = PRESS.slice(0, PRESS_IN_HERO);
+    expect(cards.length).toBe(2 + press.length);
     const titles = cards.map((c) => c.querySelector('.brief__title')?.textContent?.trim());
-    expect(titles).toEqual([NEWS_ITEMS[0].title, BLOG_POSTS[0].title, PRESS_FEATURE.title]);
+    expect(titles).toEqual([NEWS_ITEMS[0].title, BLOG_POSTS[0].title, ...press.map((p) => p.title)]);
     expect(cards[1].getAttribute('href')).toBe('/blogs/' + BLOG_POSTS[0].slug);
-    expect(cards[2].getAttribute('href')).toBe(PRESS_FEATURE.href);
-    expect(cards[2].getAttribute('target')).toBe('_blank');
+    // Press cards: the newest coverage, newest first, each opening the outlet in a new tab
+    press.forEach((p, i) => {
+      expect(cards[2 + i].getAttribute('href')).toBe(p.href);
+      expect(cards[2 + i].getAttribute('target')).toBe('_blank');
+    });
+    // Only the newest press card says "Latest"
+    expect([...rail!.querySelectorAll('.brief__flag')].map((f) => f.closest('a')?.getAttribute('href'))).toEqual([press[0].href]);
     // The News section renders the same list the hero reads from, newest first
     expect(page.querySelector('#news-list .news-card h3')?.textContent?.trim()).toBe(NEWS_ITEMS[0].title);
     expect(page.querySelector('.event-strip')).toBeNull();

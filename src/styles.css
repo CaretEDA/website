@@ -320,7 +320,7 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 .hero { padding: 104px 0 40px; background: var(--page); }
 .hero-grid {
   display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "copy plate" "rail rail";
-  align-items: center; gap: 48px 64px;
+  align-items: center; gap: 40px 64px;
 }
 .hero-copy { grid-area: copy; }
 .hero-grid > .flow-plate { grid-area: plate; }
@@ -354,9 +354,11 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   animation: fade 900ms var(--ease) 200ms backwards;
 }
 
-/* Briefing rail: newest news, blog post and press feature, as three small cards on the site's card
-   style. Each type has its own tone, used only on its tag (colour = category): a tinted chip with a dot. */
-.briefing { grid-area: rail; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+/* Briefing rail: newest news, blog post and the two newest press features, as four small cards on the
+   site's card style (two by two below 1200px, one column on phones). Each type has its own tone, used
+   only on its tag (colour = category): coloured text with a dot. */
+.briefing { grid-area: rail; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1200px) { .briefing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .brief {
   --tone: #2563eb; --tone-ink: #1d4ed8; --tone-soft: #e8efff;
   display: flex; flex-direction: column; gap: 8px; padding: 16px 20px;
@@ -365,24 +367,56 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 .brief--news { --tone: #2563eb; --tone-ink: #1d4ed8; --tone-soft: #e8efff; }
 .brief--blog { --tone: #0d9488; --tone-ink: #0f766e; --tone-soft: #e3f5f2; }
 .brief--press { --tone: #d97706; --tone-ink: #b45309; --tone-soft: #fdf1e2; }
+/* tag left, date or source right; in the four-across row the cards are narrow, so the date or source
+   drops under the tag instead of being cut. Two by two and on phones the cards are wide enough for one line. */
 .brief__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .brief__head .micro { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the card marked "Latest" keeps its source on a line of its own at every width, so the top-right corner
+   stays free for the marker */
+@media (min-width: 1201px) {
+  .brief__head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .brief__head .micro { max-width: 100%; }
+}
+.brief:has(.brief__flag) .brief__head { flex-direction: column; align-items: flex-start; gap: 4px; }
+.brief:has(.brief__flag) .brief__head .micro { max-width: 100%; }
 .brief__tag {
   /* coloured text + dot only; no chip background, no padding, so it lines up with the card's text edge */
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
   font: 500 0.8125rem/1.333 var(--mono); color: var(--tone-ink);
 }
 .brief__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); }
+/* "Latest" on the newest press card: bold red text after a small red dot, in the card's top-right corner,
+   on the tag's line (top 16px, right 20px: the card's padding). 600 is Plex Mono's real semibold (loaded in
+   index.html); #dc2626 on the white card is 4.8:1, the dark theme's #f87171 on its card 6.7:1.
+   The dot pulses continuously (asked for by the site owner): a ring grows and fades from it once every 2 s,
+   far below the 3-flashes-a-second seizure limit; transform and opacity only. The word stays still.
+   Under reduced motion the dot rests. */
+.brief { position: relative; }
+.brief__flag {
+  --flag: #dc2626; position: absolute; top: 16px; right: 20px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 0.8125rem/1.333 var(--mono); color: var(--flag);
+}
+.brief__flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--flag); }
+.brief__flag::after {
+  content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--flag); opacity: 0; pointer-events: none;
+  animation: flag-pulse 2s var(--ease) 900ms infinite;
+}
+@keyframes flag-pulse { from { transform: scale(1); opacity: 0.55; } to { transform: scale(3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .brief__flag::after { animation: none; } }
+:root[data-theme="dark"] .brief__flag { --flag: #f87171; }
 .brief__title {
   font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--ink);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  transition: color var(--fast) var(--ease);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  text-wrap: pretty; transition: color var(--fast) var(--ease);
 }
 /* margin-top: auto pins the link to the card bottom, so all three links line up */
 .brief__more { align-self: flex-start; margin-top: auto; padding-top: 4px; font-size: 0.9375rem; }
-.brief:hover .brief__title { color: var(--accent-ink); }
-.brief:hover .text-link { background-size: 100% 1px; }
-.brief:hover .arrow { transform: translateX(3px); }
+/* keyboard focus gets the same answer as hover (title, underline, arrow) */
+a.brief:is(:hover, :focus-visible) .brief__title { color: var(--accent-ink); }
+a.brief:is(:hover, :focus-visible) .text-link { background-size: 100% 1px; }
+a.brief:is(:hover, :focus-visible) .arrow { transform: translateX(3px); }
 .eyebrow { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; color: var(--ink-3); margin-bottom: 24px; }
 .eyebrow span { white-space: nowrap; }
 /* Hero headline: the page's one type moment, three lines, three voices.
