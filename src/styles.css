@@ -356,7 +356,7 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 
 /* Briefing rail: newest news, blog post and the two newest press features, as four small cards on the
    site's card style (two by two below 1200px, one column on phones). Each type has its own tone, used
-   only on its tag (colour = category): coloured text with a dot. */
+   only on its tag (colour = category): coloured text with its icon. */
 .briefing { grid-area: rail; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1200px) { .briefing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .brief {
@@ -364,9 +364,11 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   display: flex; flex-direction: column; gap: 8px; padding: 16px 20px;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
 }
-.brief--news { --tone: #2563eb; --tone-ink: #1d4ed8; --tone-soft: #e8efff; }
-.brief--blog { --tone: #0d9488; --tone-ink: #0f766e; --tone-soft: #e3f5f2; }
-.brief--press { --tone: #d97706; --tone-ink: #b45309; --tone-soft: #fdf1e2; }
+/* each type's icon (Hugeicons stroke-rounded, as the site's other icons): News = our announcements (megaphone),
+   Blog = our writing (quill), Press = coverage by others (newspaper) */
+.brief--news { --tone: #2563eb; --tone-ink: #1d4ed8; --tone-soft: #e8efff; --tag-icon: url("assets/icons/megaphone-01-stroke-rounded.svg"); }
+.brief--blog { --tone: #0d9488; --tone-ink: #0f766e; --tone-soft: #e3f5f2; --tag-icon: url("assets/icons/quill-write-02-stroke-rounded.svg"); }
+.brief--press { --tone: #d97706; --tone-ink: #b45309; --tone-soft: #fdf1e2; --tag-icon: url("assets/icons/news-01-stroke-rounded.svg"); }
 /* tag left, date or source right; in the four-across row the cards are narrow, so the date or source
    drops under the tag instead of being cut. Two by two and on phones the cards are wide enough for one line. */
 .brief__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -380,11 +382,15 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 .brief:has(.brief__flag) .brief__head { flex-direction: column; align-items: flex-start; gap: 4px; }
 .brief:has(.brief__flag) .brief__head .micro { max-width: 100%; }
 .brief__tag {
-  /* coloured text + dot only; no chip background, no padding, so it lines up with the card's text edge */
+  /* coloured text + its icon only; no chip background, no padding, so it lines up with the card's text edge */
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
   font: 500 0.8125rem/1.333 var(--mono); color: var(--tone-ink);
 }
-.brief__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); }
+/* the type's icon in place of a dot: 16px (a touch over the 13px label, as line icons need), in the tag's ink */
+.brief__tag::before {
+  content: ""; width: 16px; height: 16px; flex-shrink: 0; background-color: var(--tone-ink);
+  -webkit-mask: var(--tag-icon) center / contain no-repeat; mask: var(--tag-icon) center / contain no-repeat;
+}
 /* "Latest" on the newest press card: bold red text after a small red dot, in the card's top-right corner,
    on the tag's line (top 16px, right 20px: the card's padding). 600 is Plex Mono's real semibold (loaded in
    index.html); #dc2626 on the white card is 4.8:1, the dark theme's #f87171 on its card 6.7:1.
