@@ -118,6 +118,12 @@ describe('Scrolling homepage', () => {
       expect(cards[2 + i].getAttribute('href')).toBe(p.href);
       expect(cards[2 + i].getAttribute('target')).toBe('_blank');
     });
+    // Every card opens with its image strip (decorative: the title says what it is)
+    cards.forEach((c) => {
+      const img = c.querySelector('img.brief__media');
+      expect(img?.getAttribute('src')).toBeTruthy();
+      expect(img?.getAttribute('alt')).toBe('');
+    });
     // Only the newest press card says "Latest"
     expect([...rail!.querySelectorAll('.brief__flag')].map((f) => f.closest('a')?.getAttribute('href'))).toEqual([press[0].href]);
     // The News section renders the same list the hero reads from, newest first

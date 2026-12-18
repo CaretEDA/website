@@ -317,10 +317,10 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 
 /* ---------- Hero ---------- */
 /* Hero: copy + illustration, with the briefing rail along the bottom, all on the first screen */
-.hero { padding: 104px 0 40px; background: var(--page); }
+.hero { padding: 96px 0 40px; background: var(--page); }
 .hero-grid {
   display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "copy plate" "rail rail";
-  align-items: center; gap: 40px 64px;
+  align-items: center; gap: 32px 64px;
 }
 .hero-copy { grid-area: copy; }
 .hero-grid > .flow-plate { grid-area: plate; }
@@ -364,23 +364,47 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   display: flex; flex-direction: column; gap: 8px; padding: 16px 20px;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
 }
+/* Image strip: a crop of the item's picture across the card's top edge, in a fixed 15:4 shape (76px tall in
+   the four-across row, taller as the card widens), so faces keep their head-to-chin room at every width.
+   `focus` in the data picks the part to keep. It bleeds to the card's edges (the card clips its corners) and a
+   hairline sets it off. On hover the picture eases in 1.03, inside its frame. */
+.brief:has(.brief__media) { overflow: clip; container-type: inline-size; }
+.brief__media {
+  display: block; width: calc(100% + 40px); max-width: none; margin: -16px -20px 4px; aspect-ratio: 15 / 4;
+  object-fit: cover; border-bottom: 1px solid var(--line); background: var(--line);
+  transition: transform 300ms var(--ease);
+}
+a.brief:is(:hover, :focus-visible) .brief__media { transform: scale(1.03); }
+/* With a pointer that can hover, the card's link ("View on LinkedIn") leaves the layout and, on hover or
+   keyboard focus, takes the place of the tag line under the image (the tag and date or source fade out, the
+   link fades in; "Latest" stays). Never on the picture, so it covers no one's face, and the card costs no
+   extra height. The tag line's top is the strip's height (the card's width / 3.75: 100cqw is the card's
+   content width, +40px its side padding) + 12px. Touch screens (no hover) keep the link at the card's foot. */
+@media (hover: hover) {
+  .brief:has(.brief__media) .brief__more {
+    position: absolute; left: 20px; top: calc((100cqw + 40px) / 3.75 + 12px); margin: 0; padding: 0;
+    line-height: 1.15; opacity: 0; pointer-events: none; transition: opacity 150ms var(--ease);
+  }
+  .brief:has(.brief__media) .brief__head > :not(.brief__flag) { transition: opacity 150ms var(--ease); }
+  a.brief:has(.brief__media):is(:hover, :focus-visible) .brief__head > :not(.brief__flag) { opacity: 0; }
+  a.brief:is(:hover, :focus-visible) .brief__more { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  a.brief:is(:hover, :focus-visible) .brief__media { transform: none; }
+}
 /* each type's icon (Hugeicons stroke-rounded, as the site's other icons): News = our announcements (megaphone),
    Blog = our writing (quill), Press = coverage by others (newspaper) */
 .brief--news { --tone: #2563eb; --tone-ink: #1d4ed8; --tone-soft: #e8efff; --tag-icon: url("assets/icons/megaphone-01-stroke-rounded.svg"); }
 .brief--blog { --tone: #0d9488; --tone-ink: #0f766e; --tone-soft: #e3f5f2; --tag-icon: url("assets/icons/quill-write-02-stroke-rounded.svg"); }
 .brief--press { --tone: #d97706; --tone-ink: #b45309; --tone-soft: #fdf1e2; --tag-icon: url("assets/icons/news-01-stroke-rounded.svg"); }
-/* tag left, date or source right; in the four-across row the cards are narrow, so the date or source
-   drops under the tag instead of being cut. Two by two and on phones the cards are wide enough for one line. */
-.brief__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
-.brief__head .micro { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* the card marked "Latest" keeps its source on a line of its own at every width, so the top-right corner
-   stays free for the marker */
-@media (min-width: 1201px) {
-  .brief__head { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .brief__head .micro { max-width: 100%; }
-}
-.brief:has(.brief__flag) .brief__head { flex-direction: column; align-items: flex-start; gap: 4px; }
-.brief:has(.brief__flag) .brief__head .micro { max-width: 100%; }
+/* One line: tag, then the date or source after a muted dot ("News · September 8, 2026"), so the image strip
+   gets the height instead. Extra detail (read time, show or section) shows only where the card is wide enough:
+   not in the four-across row. The "Latest" marker sits at the line's right end. */
+.brief__head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brief__head .micro { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brief__head .micro::before { content: "\00B7"; margin-right: 8px; color: var(--ink-3); }
+@media (min-width: 1201px) { .brief__extra { display: none; } }
+@media (max-width: 480px) { .brief:has(.brief__flag) .brief__extra { display: none; } } /* beside "Latest" */
 .brief__tag {
   /* coloured text + its icon only; no chip background, no padding, so it lines up with the card's text edge */
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
@@ -391,15 +415,14 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   content: ""; width: 16px; height: 16px; flex-shrink: 0; background-color: var(--tone-ink);
   -webkit-mask: var(--tag-icon) center / contain no-repeat; mask: var(--tag-icon) center / contain no-repeat;
 }
-/* "Latest" on the newest press card: bold red text after a small red dot, in the card's top-right corner,
-   on the tag's line (top 16px, right 20px: the card's padding). 600 is Plex Mono's real semibold (loaded in
+/* "Latest" on the newest press card: bold red text after a small red dot, at the right end of the tag's line. 600 is Plex Mono's real semibold (loaded in
    index.html); #dc2626 on the white card is 4.8:1, the dark theme's #f87171 on its card 6.7:1.
    The dot pulses continuously (asked for by the site owner): a ring grows and fades from it once every 2 s,
    far below the 3-flashes-a-second seizure limit; transform and opacity only. The word stays still.
    Under reduced motion the dot rests. */
 .brief { position: relative; }
 .brief__flag {
-  --flag: #dc2626; position: absolute; top: 16px; right: 20px;
+  --flag: #dc2626; position: relative; flex-shrink: 0; margin-left: auto;
   display: inline-flex; align-items: center; gap: 6px;
   font: 600 0.8125rem/1.333 var(--mono); color: var(--flag);
 }
@@ -1134,8 +1157,8 @@ main { min-height: 100vh; min-height: 100svh; }
 /* Short desktop screens (1366x768, 1280x800 laptops): tighten the hero so the rail still lands on the
    first screen. The facts row hides here; "6–8 weeks" is also in the About section's stats. */
 @media (min-width: 901px) and (max-height: 820px) {
-  .hero { padding-top: 88px; }
-  .hero-grid { gap: 32px 64px; }
+  .hero { padding-top: 80px; }
+  .hero-grid { gap: 28px 64px; }
   .hero-intro { margin: 16px 0 24px; }
   .hero-facts { display: none; }
   .hero-grid > .flow-plate { min-height: 0; }

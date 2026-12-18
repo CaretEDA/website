@@ -36,31 +36,35 @@
     </figure>
 
     <!-- Briefing rail: the newest news item and blog post and the two newest press features, visible on landing.
-         Data: news/news-items.ts, blog/blog-posts.ts (first item of each), home/press.ts (first two). -->
+         Data: news/news-items.ts, blog/blog-posts.ts (first item of each), home/press.ts (first two).
+         Each card opens with a short image strip (alt="": the title beside it says what it is). -->
     <nav class="briefing" aria-label="Latest from CaretEDA">
       @if (latestNews.route) {
         <a class="brief brief--news lift" [routerLink]="latestNews.route">
+          @if (latestNews.image) { <img class="brief__media" [src]="latestNews.image" alt="" decoding="async" fetchpriority="low" [style.object-position]="latestNews.focus"> }
           <span class="brief__head"><span class="brief__tag">News</span><span class="micro tabular">{{ latestNews.date }}</span></span>
           <span class="brief__title">{{ latestNews.title }}</span>
           <span class="text-link brief__more">Read the announcement <span class="arrow" aria-hidden="true"></span></span>
         </a>
       } @else {
         <a class="brief brief--news lift" [href]="latestNews.link" target="_blank" rel="noopener noreferrer">
+          @if (latestNews.image) { <img class="brief__media" [src]="latestNews.image" alt="" decoding="async" fetchpriority="low" [style.object-position]="latestNews.focus"> }
           <span class="brief__head"><span class="brief__tag">News</span><span class="micro tabular">{{ latestNews.date }}</span></span>
           <span class="brief__title">{{ latestNews.title }}</span>
           <span class="text-link brief__more">Read on LinkedIn <span class="arrow" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></span>
         </a>
       }
       <a class="brief brief--blog lift" [routerLink]="['/blogs', latestPost.slug]">
-        <span class="brief__head"><span class="brief__tag">Blog</span><span class="micro tabular">{{ latestPost.date }} · {{ latestPost.readTime }}</span></span>
+        <img class="brief__media" [src]="latestPost.card ?? latestPost.image" alt="" decoding="async" fetchpriority="low">
+        <span class="brief__head"><span class="brief__tag">Blog</span><span class="micro tabular">{{ latestPost.date }}<span class="brief__extra"> · {{ latestPost.readTime }}</span></span></span>
         <span class="brief__title">{{ latestPost.title }}</span>
         <span class="text-link brief__more">Read article <span class="arrow" aria-hidden="true"></span></span>
       </a>
-      <!-- "Latest" marks the newest press item (the first in home/press.ts), in the card's top-right corner -->
+      <!-- "Latest" marks the newest press item (the first in home/press.ts), at the right end of its tag line -->
       @for (p of press; track p.href; let first = $first) {
         <a class="brief brief--press lift" [href]="p.href" target="_blank" rel="noopener noreferrer" [title]="p.title">
-          <span class="brief__head"><span class="brief__tag">Press</span><span class="micro">{{ p.source }}</span></span>
-          @if (first) { <span class="brief__flag">Latest</span> }
+          <img class="brief__media" [src]="p.image" alt="" decoding="async" fetchpriority="low" [style.object-position]="p.focus">
+          <span class="brief__head"><span class="brief__tag">Press</span><span class="micro">{{ p.source }}@if (p.section) {<span class="brief__extra"> · {{ p.section }}</span>}</span>@if (first) {<span class="brief__flag">Latest</span>}</span>
           <span class="brief__title">{{ p.title }}</span>
           <span class="text-link brief__more">{{ p.action }} <span class="arrow" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></span>
         </a>
