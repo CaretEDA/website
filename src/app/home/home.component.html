@@ -63,7 +63,7 @@
       <!-- "Latest" marks the newest press item (the first in home/press.ts), at the right end of its tag line -->
       @for (p of press; track p.href; let first = $first) {
         <a class="brief brief--press lift" [href]="p.href" target="_blank" rel="noopener noreferrer" [title]="p.title">
-          <span class="brief__frame" [style.--fy]="p.focusY ?? 0.5"><img class="brief__media" [src]="p.image" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="brief__frame" [style.--fy]="p.focusY ?? 0.5" [style.--ar]="p.ratio ?? 16 / 9"><img class="brief__media" [src]="p.image" alt="" decoding="async" fetchpriority="low"></span>
           <span class="brief__head"><span class="brief__tag">Press</span><span class="micro">{{ p.source }}@if (p.section) {<span class="brief__extra"> · {{ p.section }}</span>}</span>@if (first) {<span class="brief__flag">Latest</span>}</span>
           <span class="brief__title">{{ p.title }}</span>
           <span class="text-link brief__more">{{ p.action }} <span class="arrow" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></span>

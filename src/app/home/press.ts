@@ -4,9 +4,10 @@
  * `source` names where the link opens (the outlet), `section` the show or column (shown where the card has
  * room) and `action` says what the link does there.
  * `image`: the card's picture (a 576px-wide WebP in assets/press), cropped to a short strip; `focusY` is where
- * the strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds.
+ * the strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds, in its own
+ * shape: `ratio` is its width / height (default 16 / 9).
  */
-export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focusY?: number }
+export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focusY?: number; ratio?: number }
 
 export const PRESS: PressItem[] = [
   {
@@ -25,8 +26,10 @@ export const PRESS: PressItem[] = [
     title: "Three Ex-Synopsys Engineers, One Trillion-Dollar Bet: Inside CaretEDA's Open Source, AI-Native Approach to Chip Design",
     href: 'https://www.eeherald.com/section/future-watch/p1788635578695nwn2threeexsynop',
     action: 'Read on EE Herald',
-    image: 'assets/press/eeherald.webp', // EE Herald's share image (the article has no picture of its own)
-    focusY: 0.27,
+    // collage from the EE Herald conversation: at rest the strip shows the top row (the three co-founders)
+    image: 'assets/press/eeherald-story.webp',
+    focusY: 0,
+    ratio: 720 / 512,
   },
 ];
 
