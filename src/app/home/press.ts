@@ -5,9 +5,10 @@
  * room) and `action` says what the link does there.
  * `image`: the card's picture (a 576px-wide WebP in assets/press), cropped to a short strip; `focusY` is where
  * the strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds, in its own
- * shape: `ratio` is its width / height (default 16 / 9).
+ * shape: `ratio` is its width / height (default 16 / 9). `strip` (optional) is a tighter crop shown in the strip
+ * at rest instead of a band of `image`; on hover it fades as the whole `image` unfolds.
  */
-export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focusY?: number; ratio?: number }
+export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focusY?: number; ratio?: number; strip?: string }
 
 export const PRESS: PressItem[] = [
   {
@@ -26,8 +27,9 @@ export const PRESS: PressItem[] = [
     title: "Three Ex-Synopsys Engineers, One Trillion-Dollar Bet: Inside CaretEDA's Open Source, AI-Native Approach to Chip Design",
     href: 'https://www.eeherald.com/section/future-watch/p1788635578695nwn2threeexsynop',
     action: 'Read on EE Herald',
-    // collage from the EE Herald conversation: at rest the strip shows the top row (the three co-founders)
+    // collage from the EE Herald conversation; at rest the strip shows its top row (the three co-founders)
     image: 'assets/press/eeherald-story.webp',
+    strip: 'assets/press/eeherald-story-strip.webp', // the top row alone, so no gap or next row peeks in
     focusY: 0,
     ratio: 720 / 512,
   },

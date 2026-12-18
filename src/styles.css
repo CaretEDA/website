@@ -387,8 +387,16 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
   clip-path: inset(calc(var(--fy) * var(--D)) 0 calc((1 - var(--fy)) * var(--D)) 0 round 11px 11px 0 0);
   transition: transform 250ms var(--ease), clip-path 250ms var(--ease);
 }
+/* Optional tighter crop for the strip at rest (`strip` in the data): it covers the frame exactly, above the
+   clipped band of the full picture, and fades out (150ms) as the whole picture unfolds on hover. */
+.brief__strip {
+  position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; border-radius: 11px 11px 0 0; transition: opacity 150ms var(--ease);
+}
+.lift:hover .brief__strip { transform: none; }
 @media (hover: hover) {
   a.brief:has(.brief__media):is(:hover, :focus-visible) { z-index: 2; }
+  a.brief:is(:hover, :focus-visible) .brief__strip { opacity: 0; }
   a.brief:is(:hover, :focus-visible) .brief__frame { filter: drop-shadow(0 12px 24px rgb(15 23 42 / 0.22)); }
   a.brief:is(:hover, :focus-visible) .brief__media { transform: none; clip-path: inset(0 round 12px 12px 0 0); }
 }
