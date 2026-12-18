@@ -9,7 +9,7 @@ import { StartupProgramComponent } from '../startup-program/startup-program.comp
 import { CareersComponent } from '../careers/careers.component';
 import { NEWS_ITEMS } from '../news/news-items';
 import { BLOG_POSTS } from '../blog/blog-posts';
-import { PRESS_FEATURE } from './press';
+import { PRESS, PRESS_IN_HERO } from './press';
 
 @Component({
   selector: 'app-home',
@@ -21,5 +21,5 @@ export class HomeComponent {
   /** The hero's briefing rail always shows the newest item of each list. */
   readonly latestNews = NEWS_ITEMS[0];
   readonly latestPost = BLOG_POSTS[0];
-  readonly press = PRESS_FEATURE;
+  readonly press = PRESS.slice(0, PRESS_IN_HERO);
 }
