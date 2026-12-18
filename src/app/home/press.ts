@@ -3,10 +3,10 @@
  * To add coverage, put a new entry at the top; titles are as the outlet published them.
  * `source` names where the link opens (the outlet), `section` the show or column (shown where the card has
  * room) and `action` says what the link does there.
- * `image`: the card's picture (a 576px-wide WebP in assets/press), cropped to a short strip; `focus` is the
- * part of it to keep (a CSS object-position, default the centre).
+ * `image`: the card's picture (a 576px-wide WebP in assets/press), cropped to a short strip; `focusY` is where
+ * the strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds.
  */
-export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focus?: string }
+export interface PressItem { source: string; section?: string; title: string; href: string; action: string; image: string; focusY?: number }
 
 export const PRESS: PressItem[] = [
   {
@@ -17,7 +17,7 @@ export const PRESS: PressItem[] = [
     href: 'https://www.linkedin.com/posts/careteda_vlsi-semiconductors-chipdesign-activity-7538534107551580160-dgQ-',
     action: 'View on LinkedIn',
     image: 'assets/press/chai-and-chips-part-1.webp', // the episode artwork from the LinkedIn post
-    focus: '50% 40%',
+    focusY: 0.4,
   },
   {
     source: 'EE Herald',
@@ -26,7 +26,7 @@ export const PRESS: PressItem[] = [
     href: 'https://www.eeherald.com/section/future-watch/p1788635578695nwn2threeexsynop',
     action: 'Read on EE Herald',
     image: 'assets/press/eeherald.webp', // EE Herald's share image (the article has no picture of its own)
-    focus: '50% 27%',
+    focusY: 0.27,
   },
 ];
 

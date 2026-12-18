@@ -1,8 +1,8 @@
 /**
  * News, newest first. The homepage hero shows the first item; the News section lists them all.
  * `route` opens a press release on this site; `link` opens an outside page (shown with the LinkedIn mark).
- * `image` (optional): the picture on the homepage hero's card, cropped to a short strip. `focus` is the
- * part of it to keep (a CSS object-position, default the centre).
+ * `image` (optional): the picture on the homepage hero's card, cropped to a short strip; `focusY` is where the
+ * strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds.
  */
 export interface NewsItem {
   date: string;
@@ -11,7 +11,7 @@ export interface NewsItem {
   route?: string[];
   link?: string;
   image?: string;
-  focus?: string;
+  focusY?: number;
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
@@ -22,7 +22,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     route: ['/news', '2026-08-release-neevsemi-partnership'],
     // the 2026.08 release blog post's image (the same release; the press release has no picture of its own)
     image: 'assets/blogs/cards/2026-08-release-hero.webp',
-    focus: '50% 30%',
+    focusY: 0.3,
   },
   {
     date: 'August 31, 2026',
