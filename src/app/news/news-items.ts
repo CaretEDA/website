@@ -16,6 +16,12 @@ export interface NewsItem {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    date: 'December 18, 2026',
+    title: 'CaretEDA Announces Immediate Availability of 2026.12 Release',
+    summary: 'Upgraded Yosys, Verilator and OpenROAD strengthen the open-source EDA stack, while the Spec-to-Netlist™ multi-agent platform gains usability and performance improvements.',
+    route: ['/news', '2026-12-release'],
+  },
+  {
     date: 'September 8, 2026',
     title: 'CaretEDA Announces 2026.08 Release and NeevSemi Partnership',
     summary: "New Spec-to-Netlist™ capabilities, Verilator 5.050 and OpenROAD 26Q3 in CaretEDA's open-source EDA stack, and a preferred partnership with NeevSemi.",

@@ -74,6 +74,12 @@ const routes = [
   },
   // News detail (press release)
   {
+    path: 'news/2026-12-release',
+    title: 'CaretEDA Announces Immediate Availability of 2026.12 Release',
+    desc: 'Upgraded Yosys, Verilator and OpenROAD strengthen the open-source EDA stack, while the Spec-to-Netlist™ multi-agent platform gains usability and performance improvements.',
+    image: DEFAULT_IMAGE,
+  },
+  {
     path: 'news/2026-08-release-neevsemi-partnership',
     title: 'CaretEDA Announces 2026.08 Release and NeevSemi Partnership',
     desc: 'New Spec-to-Netlist™ capabilities, OpenROAD availability in CaretEDA\'s open-source EDA stack, and a preferred partnership with NeevSemi.',

@@ -118,9 +118,11 @@ describe('Scrolling homepage', () => {
       expect(cards[2 + i].getAttribute('href')).toBe(p.href);
       expect(cards[2 + i].getAttribute('target')).toBe('_blank');
     });
-    // Every card opens with its image strip (decorative: the title says what it is)
-    cards.forEach((c) => {
+    // A card has an image strip when its item has a picture (a news item may have none); the picture is
+    // decorative (the title says what it is). The blog and press cards always have one.
+    cards.forEach((c, i) => {
       const img = c.querySelector('img.brief__media');
+      if (i === 0 && !NEWS_ITEMS[0].image) { expect(img).toBeNull(); return; }
       expect(img?.getAttribute('src')).toBeTruthy();
       expect(img?.getAttribute('alt')).toBe('');
     });

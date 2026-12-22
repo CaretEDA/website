@@ -83,9 +83,9 @@ import { RouterModule } from '@angular/router';
         </p>
         <p class="text-ink-3 text-sm leading-relaxed">
           <span class="font-medium text-ink-2">Media contact:</span> Sashi Obilisetty, Co-founder &amp; CEO &#183;
-          <a href="mailto:sashi@careteda.com" class="text-accent-ink hover:underline">sashi&#64;careteda.com</a><br>
+          <a href="mailto:sashi@careteda.com" class="mail-inline font-medium text-accent-ink"><span class="icon icon--mail" aria-hidden="true"></span><span class="text-link">sashi&#64;careteda.com</span></a><br>
           Request a demo at
-          <a href="https://www.careteda.com" target="_blank" rel="noopener noreferrer" class="text-accent-ink hover:underline">www.CaretEDA.com</a>
+          <a href="https://www.careteda.com" target="_blank" rel="noopener noreferrer" class="text-link">www.CaretEDA.com</a>
         </p>
 
       </article>

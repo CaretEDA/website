@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: 'about', pathMatch: 'full', redirectTo: '/#about' },
   { path: 'team', pathMatch: 'full', redirectTo: '/#team' },
   { path: 'news', pathMatch: 'full', redirectTo: '/#news' },
+  { path: 'news/2026-12-release', loadComponent: () => import('./news/news-2026-12-release.component').then(m => m.News202612ReleaseComponent) },
   { path: 'news/2026-08-release-neevsemi-partnership', loadComponent: () => import('./news/news-neevsemi-partnership.component').then(m => m.NewsNeevsemiPartnershipComponent) },
   { path: 'news/dac-2026',   loadComponent: () => import('./news/news-dac2026.component').then(m => m.NewsDac2026Component) },
   { path: 'news/technical-advisors', loadComponent: () => import('./news/news-detail.component').then(m => m.NewsDetailComponent) },
