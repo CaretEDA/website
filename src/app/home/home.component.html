@@ -43,6 +43,7 @@
         <a class="brief brief--news lift" [routerLink]="latestNews.route">
           @if (latestNews.image) { <span class="brief__frame" [style.--fy]="latestNews.focusY ?? 0.5"><img class="brief__media" [src]="latestNews.image" alt="" decoding="async" fetchpriority="low"></span> }
           <span class="brief__head"><span class="brief__tag">News</span><span class="micro tabular">{{ latestNews.date }}</span></span>
+          <span class="brief__flag brief__flag--below">Latest</span>
           <span class="brief__title">{{ latestNews.title }}</span>
           <span class="text-link brief__more">Read the announcement <span class="arrow" aria-hidden="true"></span></span>
         </a>
@@ -50,6 +51,7 @@
         <a class="brief brief--news lift" [href]="latestNews.link" target="_blank" rel="noopener noreferrer">
           @if (latestNews.image) { <span class="brief__frame" [style.--fy]="latestNews.focusY ?? 0.5"><img class="brief__media" [src]="latestNews.image" alt="" decoding="async" fetchpriority="low"></span> }
           <span class="brief__head"><span class="brief__tag">News</span><span class="micro tabular">{{ latestNews.date }}</span></span>
+          <span class="brief__flag brief__flag--below">Latest</span>
           <span class="brief__title">{{ latestNews.title }}</span>
           <span class="text-link brief__more">Read on LinkedIn <span class="arrow" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></span>
         </a>

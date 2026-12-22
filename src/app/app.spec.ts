@@ -126,8 +126,10 @@ describe('Scrolling homepage', () => {
       expect(img?.getAttribute('src')).toBeTruthy();
       expect(img?.getAttribute('alt')).toBe('');
     });
-    // Only the newest press card says "Latest"
-    expect([...rail!.querySelectorAll('.brief__flag')].map((f) => f.closest('a')?.getAttribute('href'))).toEqual([press[0].href]);
+    // "Latest" marks the News card (under its date) and the newest press card, nothing else
+    expect([...rail!.querySelectorAll('.brief__flag')].map((f) => f.closest('a')?.getAttribute('href')))
+      .toEqual([cards[0].getAttribute('href'), press[0].href]);
+    expect(cards[0].querySelector('.brief__head .brief__flag')).toBeNull();
     // The News section renders the same list the hero reads from, newest first
     expect(page.querySelector('#news-list .news-card h3')?.textContent?.trim()).toBe(NEWS_ITEMS[0].title);
     expect(page.querySelector('.event-strip')).toBeNull();

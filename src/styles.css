@@ -458,6 +458,9 @@ a:is(:hover, :focus-visible) .arrow-back { transform: translateX(-3px); }
 @keyframes flag-pulse { from { transform: scale(1); opacity: 0.55; } to { transform: scale(3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .brief__flag::after { animation: none; } }
 :root[data-theme="dark"] .brief__flag { --flag: #f87171; }
+/* On the News card "Latest" sits on its own line under the date (the card has no picture, so the line costs
+   no height), 4px under it so the two read as one group; the full date always fits beside the tag. */
+.brief__flag--below { align-self: flex-start; margin: -4px 0 0; }
 .brief__title {
   font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--ink);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
