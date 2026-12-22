@@ -16,7 +16,13 @@ import { RouterModule } from '@angular/router';
         <a [routerLink]="['/news']" class="back-link mb-10"><span class="arrow-back" aria-hidden="true"></span><span class="back-link__text">Back to News</span></a>
         <p class="text-ink-3 text-xs font-medium mb-3">For immediate release &middot; December 18, 2026</p>
         <h1 class="text-3xl md:text-5xl font-medium leading-tight mb-5 pb-2 text-ink">CaretEDA Announces Immediate Availability of 2026.12 Release</h1>
-        <p class="text-ink-3 text-base md:text-lg leading-relaxed mb-10">Upgraded Yosys, Verilator and OpenROAD strengthen the open-source EDA stack, while the Spec-to-Netlist&trade; multi-agent platform gains usability and performance improvements</p>
+        <p class="text-ink-3 text-base md:text-lg leading-relaxed mb-8">Upgraded Yosys, Verilator and OpenROAD strengthen the open-source EDA stack, while the Spec-to-Netlist&trade; multi-agent platform gains usability and performance improvements</p>
+
+        <!-- Hero image, framed like a blog post's -->
+        <div class="w-full rounded-2xl overflow-hidden mb-10">
+          <img src="assets/blogs/2026-12-release-hero.jpg" width="1280" height="720" decoding="async" class="w-full h-auto object-cover"
+               alt="CaretEDA 2026.12 release: the CaretEDA, OpenROAD and Verilator logos beside the open-source EDA stack diagram">
+        </div>
 
         <p class="text-ink-2 text-base leading-relaxed mb-6"><span class="font-medium">CAMPBELL, CA AND BENGALURU, INDIA</span> &mdash; CaretEDA today announced immediate availability of the CaretEDA 2026.12 release, the latest release following 2026.08-SP1 in October 2026. The release focuses on CaretEDA's commercially supported open-source EDA stack, with upgrades to three core tools, and on making the Spec-to-Netlist multi-agent platform easier to use and faster to run.</p>
 

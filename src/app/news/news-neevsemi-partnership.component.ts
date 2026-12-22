@@ -12,7 +12,13 @@ import { RouterModule } from '@angular/router';
         <a [routerLink]="['/news']" class="back-link mb-10"><span class="arrow-back" aria-hidden="true"></span><span class="back-link__text">Back to News</span></a>
         <p class="text-ink-3 text-xs font-medium mb-3">For immediate release &middot; September 8, 2026</p>
         <h1 class="text-3xl md:text-5xl font-medium leading-tight mb-5 pb-2 text-ink">CaretEDA Announces 2026.08 Release and NeevSemi Partnership</h1>
-        <p class="text-ink-3 text-base md:text-lg leading-relaxed mb-10">New capabilities added to Spec-to-Netlist&trade; platform; OpenROAD physical synthesis tool suite now available as part of open-source EDA stack</p>
+        <p class="text-ink-3 text-base md:text-lg leading-relaxed mb-8">New capabilities added to Spec-to-Netlist&trade; platform; OpenROAD physical synthesis tool suite now available as part of open-source EDA stack</p>
+
+        <!-- Hero image, framed like a blog post's -->
+        <div class="w-full rounded-2xl overflow-hidden mb-10">
+          <img src="assets/blogs/2026-08-release-hero.jpg" width="1280" height="720" decoding="async" class="w-full h-auto object-cover"
+               alt="CaretEDA 2026.08 release: the CaretEDA, NeevSemi, OpenROAD and Verilator logos beside the open-source EDA stack diagram">
+        </div>
 
         <p class="text-ink-2 text-base leading-relaxed mb-6"><span class="font-medium">CAMPBELL, CA AND BENGALURU, INDIA</span> &mdash; CaretEDA today announced immediate availability of the CaretEDA 2026.08 release, the company's second release following its first release in May 2026. The release advances CaretEDA's mission to make agentic chip design practical for engineering teams by bringing several new functionalities in its flagship Spec-to-Netlist&trade; platform and an improved open-source EDA stack that includes Version 5.050 of Verilator and Version 26Q3 of OpenROAD.</p>
 
