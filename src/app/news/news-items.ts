@@ -2,7 +2,8 @@
  * News, newest first. The homepage hero shows the first item; the News section lists them all.
  * `route` opens a press release on this site; `link` opens an outside page (shown with the LinkedIn mark).
  * `image` (optional): the picture on the homepage hero's card, cropped to a short strip; `focusY` is where the
- * strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds.
+ * strip sits in it, from 0 (top) to 1 (bottom), default 0.5. On hover the whole picture unfolds. The News section
+ * card shows the same picture as a 16:9 thumbnail on its left; an item without one has a text-only card.
  */
 export interface NewsItem {
   date: string;
@@ -15,6 +16,14 @@ export interface NewsItem {
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
+  {
+    date: 'December 18, 2026',
+    title: 'CaretEDA Announces Immediate Availability of 2026.12 Release',
+    summary: 'Upgraded Yosys, Verilator and OpenROAD strengthen the open-source EDA stack, while the Spec-to-Netlist™ multi-agent platform gains usability and performance improvements.',
+    route: ['/news', '2026-12-release'],
+    image: 'assets/blogs/cards/2026-12-release-hero.webp',
+    focusY: 0.3,
+  },
   {
     date: 'September 8, 2026',
     title: 'CaretEDA Announces 2026.08 Release and NeevSemi Partnership',

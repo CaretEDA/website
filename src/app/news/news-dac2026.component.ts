@@ -62,7 +62,7 @@ import { RouterModule } from '@angular/router';
           <li>A 90-day evaluation license for CaretEDA&#8217;s agentic modules, including its library of Agentic Building Blocks (ABBs).</li>
         </ul>
         <p class="text-ink-2 text-base leading-relaxed mb-4">
-          The program is open to early-stage semiconductor companies that meet the program&#8217;s eligibility criteria. Interested startups can <a [routerLink]="['/startup-program']" class="text-accent-ink font-medium hover:underline">apply here</a>.
+          The program is open to early-stage semiconductor companies that meet the program&#8217;s eligibility criteria. Interested startups can <a [routerLink]="['/startup-program']" class="text-link">apply here</a>.
         </p>
 
 
@@ -78,8 +78,8 @@ import { RouterModule } from '@angular/router';
 
         <p class="text-ink-3 text-sm leading-relaxed mt-10">
           <span class="font-medium text-ink-2">Media contact</span><br>
-          Sashi Obilisetty, Co-founder &amp; CEO, <a href="mailto:sashi@careteda.com" class="text-accent-ink hover:underline">sashi&#64;careteda.com</a><br><br>
-          Request a demo at <a href="https://www.careteda.com" target="_blank" rel="noopener noreferrer" class="text-accent-ink hover:underline">www.CaretEDA.com</a>
+          Sashi Obilisetty, Co-founder &amp; CEO, <a href="mailto:sashi@careteda.com" class="mail-inline font-medium text-accent-ink"><span class="icon icon--mail" aria-hidden="true"></span><span class="text-link">sashi&#64;careteda.com</span></a><br><br>
+          Request a demo at <a href="https://www.careteda.com" target="_blank" rel="noopener noreferrer" class="text-link">www.CaretEDA.com</a>
         </p>
 
       </article>
