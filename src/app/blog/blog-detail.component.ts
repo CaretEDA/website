@@ -88,8 +88,15 @@ interface BlogPost {
               <ng-container *ngFor="let block of section.blocks">
                 <p *ngIf="block.type === 'p'" class="text-ink-2 text-base leading-relaxed">{{ block.text }}</p>
                 <ul *ngIf="block.type === 'ul'" class="space-y-2 pl-4">
-                  <li *ngFor="let item of block.items" class="text-ink-2 text-base leading-relaxed flex gap-3">
-                    <span class="text-accent-ink text-lg font-medium leading-none flex-shrink-0 mt-0.5">●</span>{{ item }}
+                  <li *ngFor="let item of block.items" class="text-ink-2 text-base leading-relaxed flex gap-3 items-start">
+                    <span class="text-accent-ink text-xs leading-relaxed flex-shrink-0 mt-1">●</span>
+                    <span *ngIf="item.includes(':')">
+                      <strong class="text-ink font-medium">{{ item.split(':')[0] }}:</strong>{{ item.split(':').slice(1).join(':') }}
+                    </span>
+                    <span *ngIf="!item.includes(':') && item.match(/\. /)">
+                      <strong class="text-ink font-medium">{{ item.split('. ')[0] }}.</strong> {{ item.split('. ').slice(1).join('. ') }}
+                    </span>
+                    <span *ngIf="!item.includes(':') && !item.match(/\. /)">{{ item }}</span>
                   </li>
                 </ul>
                 <div *ngIf="block.type === 'img'" class="w-full rounded-xl overflow-hidden my-6">
@@ -111,8 +118,15 @@ interface BlogPost {
               </div>
               <p *ngFor="let para of section.paragraphs" class="text-ink-2 text-base leading-relaxed">{{ para }}</p>
               <ul *ngIf="section.bullets" class="space-y-2 pl-4">
-                <li *ngFor="let bullet of section.bullets" class="text-ink-2 text-base leading-relaxed flex gap-3">
-                  <span class="text-accent-ink text-lg font-medium leading-none flex-shrink-0 mt-0.5">●</span>{{ bullet }}
+                <li *ngFor="let bullet of section.bullets" class="text-ink-2 text-base leading-relaxed flex gap-3 items-start">
+                  <span class="text-accent-ink text-xs leading-relaxed flex-shrink-0 mt-1">●</span>
+                  <span *ngIf="bullet.includes(':')">
+                    <strong class="text-ink font-medium">{{ bullet.split(':')[0] }}:</strong>{{ bullet.split(':').slice(1).join(':') }}
+                  </span>
+                  <span *ngIf="!bullet.includes(':') && bullet.match(/\. /)">
+                    <strong class="text-ink font-medium">{{ bullet.split('. ')[0] }}.</strong> {{ bullet.split('. ').slice(1).join('. ') }}
+                  </span>
+                  <span *ngIf="!bullet.includes(':') && !bullet.match(/\. /)">{{ bullet }}</span>
                 </li>
               </ul>
             </ng-container>
@@ -157,7 +171,7 @@ export class BlogDetailComponent implements OnInit {
         {
           "heading": "We shipped faster than we thought possible",
           "blocks": [
-            { "type": "p", "text": "CaretEDA came into existence in early 2026. Since May, we have shipped four releases. We now support millions of lines of open-source EDA code across RTL-to-GDS flows, and this year we added encryption support to Verilator so teams can protect their IP while staying on open tools. For a team our size, none of that would have been possible without agents." },
+            { "type": "html", "text": "CaretEDA came into existence in early 2026. Since May, we have shipped <strong>four releases</strong>. We now support millions of lines of open-source EDA code across RTL-to-GDS flows, and this year we added encryption support to Verilator so teams can protect their IP while staying on open tools. For a team our size, none of that would have been possible without agents." },
             { "type": "p", "text": "What that means for our customers is simple:" },
             { "type": "ul", "items": ["We build faster. New capabilities go from spec to release in weeks, not quarters.", "We respond faster. A customer request can become a working feature while the conversation is still fresh.", "We fix faster. A reported bug is often reproduced, fixed and regression-tested within days."] },
             { "type": "p", "text": "Agents haven't removed the need for engineering judgment. They've moved it. An agent can produce a plausible fix in minutes, but deciding whether it's right, and proving it, is still our job." }
