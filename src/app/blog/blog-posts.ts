@@ -6,7 +6,7 @@ export interface BlogPostCard { slug: string; image: string; card?: string; date
 export const BLOG_POSTS: BlogPostCard[] = [
   {
     "slug": "year-of-building-careteda",
-    "image": "assets/blogs/2026-12-release-hero.jpg",
+    "image": "assets/blogs/year-of-building-hero.jpg",
     "date": "December 2026",
     "readTime": "10 min read",
     "title": "We Bet That Agents Could Build EDA Tools. Here's What Happened.",

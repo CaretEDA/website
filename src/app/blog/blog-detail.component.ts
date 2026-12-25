@@ -143,7 +143,7 @@ export class BlogDetailComponent implements OnInit {
       "category": "Company News & Releases",
       "author": "Sashi Obilisetty, Radha Srinivasan, Surajprakash Ankush",
       "authorRole": "Co-founders, CaretEDA, Inc.",
-      "heroImage": "assets/blogs/2026-12-release-hero.jpg",
+      "heroImage": "assets/blogs/year-of-building-hero.jpg",
       "summary": "A year in, we have Spec-to-Netlist™ running in multiple production deployments, four releases behind us, and a team we're incredibly proud of.",
       "sections": [
         {
