@@ -5,6 +5,14 @@ export interface BlogPostCard { slug: string; image: string; card?: string; date
 
 export const BLOG_POSTS: BlogPostCard[] = [
   {
+    "slug": "year-of-building-careteda",
+    "image": "assets/blogs/year-of-building-hero.jpg",
+    "date": "December 2026",
+    "readTime": "10 min read",
+    "title": "We Bet That Agents Could Build EDA Tools. Here's What Happened.",
+    "summary": "A year in, we have Spec-to-Netlist™ running in multiple production deployments, four releases behind us, and a team we're incredibly proud of."
+  },
+  {
     "slug": "verified-gates",
     "image": "assets/blogs/verified-gates-hero.jpg",
     "card": "assets/blogs/cards/verified-gates-hero.webp",

@@ -135,6 +135,86 @@ export class BlogDetailComponent implements OnInit {
   post?: BlogPost;
 
   private posts: { [slug: string]: BlogPost } = {
+    "year-of-building-careteda": {
+      "title": "We Bet That Agents Could Build EDA Tools. Here's What Happened.",
+      "date": "December 2026",
+      "readTime": "10 min read",
+      "wordCount": "2,300 words",
+      "category": "Company News & Releases",
+      "author": "Sashi Obilisetty, Radha Srinivasan, Surajprakash Ankush",
+      "authorRole": "Co-founders, CaretEDA, Inc.",
+      "heroImage": "assets/blogs/year-of-building-hero.jpg",
+      "summary": "A year in, we have Spec-to-Netlist™ running in multiple production deployments, four releases behind us, and a team we're incredibly proud of.",
+      "sections": [
+        {
+          "blocks": [
+            { "type": "p", "text": "At the start of 2026, the three of us made a bet. CaretEDA would not add AI to a traditional EDA development process. We would build the company agentic-first: agents writing, testing and refactoring our code from day one, and our engineers focused on what agents can't yet own, which is architecture, intent and verification." },
+            { "type": "p", "text": "It wasn't an obvious bet. EDA is built on decades of carefully hand-tuned software, and remains deeply embedded in traditional software development processes. But we had seen enough to believe that the way software gets built was changing for good." },
+            { "type": "p", "text": "We weren't alone. This summer, the head of Claude Code at Anthropic said Claude Code is now 100% written by Claude Code. At OpenAI, the Codex team estimates that Codex writes more than 90% of its own code. If agents can build the tools that build software, we reasoned, they can build the tools that build chips." },
+            { "type": "p", "text": "We were pleasantly surprised by what came next. A year in, we have Spec-to-Netlist™ running in multiple production deployments, four releases behind us, and a team we're incredibly proud of." }
+          ]
+        },
+        {
+          "heading": "We shipped faster than we thought possible",
+          "blocks": [
+            { "type": "p", "text": "CaretEDA came into existence in early 2026. Since May, we have shipped four releases. We now support millions of lines of open-source EDA code across RTL-to-GDS flows, and this year we added encryption support to Verilator so teams can protect their IP while staying on open tools. For a team our size, none of that would have been possible without agents." },
+            { "type": "p", "text": "What that means for our customers is simple:" },
+            { "type": "ul", "items": ["We build faster. New capabilities go from spec to release in weeks, not quarters.", "We respond faster. A customer request can become a working feature while the conversation is still fresh.", "We fix faster. A reported bug is often reproduced, fixed and regression-tested within days."] },
+            { "type": "p", "text": "Agents haven't removed the need for engineering judgment. They've moved it. An agent can produce a plausible fix in minutes, but deciding whether it's right, and proving it, is still our job." }
+          ]
+        },
+        {
+          "heading": "Our best features came from our customers",
+          "blocks": [
+            { "type": "p", "text": "The most important lesson of our first year had little to do with AI. Good products are built with customers, not just for them." },
+            { "type": "p", "text": "Our Spec-to-Netlist solution is in use across several customer deployments. Every one of those deployments enhanced our roadmap. Customers showed us where our tools were hard to set up, where results were hard to read, and where a small change would save their engineers hours every week. Working side by side with them, we shipped several features that made our tools noticeably easier to use." },
+            { "type": "p", "text": "Agentic engineering is what made that collaboration practical. When a customer asks for something early in the week, we can often show them a working version by the end of the week, and then refine it together." }
+          ]
+        },
+        {
+          "heading": "Open source is bigger than tape-outs",
+          "blocks": [
+            { "type": "p", "text": "We love seeing open-source tools used to design and fabricate real chips. But that's only part of the story." },
+            { "type": "p", "text": "The bigger opportunity is that open source can make any company's chip design environment more cost-efficient, and let it scale without license limits. Teams can keep their commercial tools for sign-off while Verilator, Yosys and OpenROAD take on fast regressions, early exploration, power and area analysis, and the high-volume runs that eat up expensive licenses." },
+            { "type": "p", "text": "The key is methodology. Open-source tools don't drop into a production flow on their own. Someone has to decide where they fit, connect them to the commercial flow, keep the results trustworthy, and support them when something breaks. That's the work we do every day." }
+          ]
+        },
+        {
+          "heading": "AI in chip design is not one tool",
+          "blocks": [
+            { "type": "p", "text": "In almost every customer conversation, one question comes up: how do we get better outcomes with AI? The interest falls into three areas:" },
+            { "type": "ul", "items": ["AI for PPA optimization: agents that find and fix power, performance and area issues, sometimes directly in RTL.", "AI for code generation: correct RTL, testbenches, assertions and register maps produced from specifications.", "AI for next-generation design: new blocks and subsystems explored and built in a fraction of the time."] },
+            { "type": "p", "text": "No single solution fits everyone. The right approach has to fit each team's methodology, work with the protocols they depend on and, above all, make them more competitive." }
+          ]
+        },
+        {
+          "heading": "Sovereign silicon",
+          "blocks": [
+            { "type": "p", "text": "This year we saw first-hand how countries around the world are investing to build their own silicon capabilities. India is a striking example. Its first India Semiconductor Mission, launched in December 2021, committed about $8 billion. In July 2026, the government approved Semicon 2.0 and committed another $13.2 billion, covering chip design, manufacturing, advanced packaging, equipment, materials and talent, with the ambitious goal of building advanced-node silicon within a decade." },
+            { "type": "p", "text": "Startups are at the center of this plan. Semicon 2.0 aims to support at least 200 chip design startups and companies. That is exactly where open-source EDA and AI-native methodology can make the biggest difference: helping young design teams move faster and spend less. With our team in India, we're proud to be part of that effort." }
+          ]
+        },
+        {
+          "heading": "Nobody goes it alone",
+          "blocks": [
+            { "type": "p", "text": "If there is one thing this year taught the three of us, it's that none of this was ours alone." },
+            { "type": "p", "text": "To our customers: thank you for trusting a first-year company with your designs, your feedback and your time. You shaped every release we shipped." },
+            { "type": "p", "text": "To our partners and collaborators: thank you for opening doors, sharing your expertise and building alongside us. Your belief in us came before we had earned it." },
+            { "type": "p", "text": "To the open-source community: the maintainers and contributors of Verilator, Yosys, OpenROAD and so many other projects built the foundation we stand on. We are grateful, and we are committed to giving back." },
+            { "type": "p", "text": "And to our team across the US and India: thank you for learning faster than the field was changing. It wasn't always smooth. Working across time zones and distance tested all of us, and made us a stronger team." }
+          ]
+        },
+        {
+          "heading": "What comes next?",
+          "blocks": [
+            { "type": "p", "text": "We believe AI changes who gets to win. With agentic engineering, mature open-source EDA and AI across the design flow, small companies will become medium-sized companies, and medium-sized companies will become big ones, if they move now." },
+            { "type": "p", "text": "Our prediction for 2027: more companies will adopt open-source EDA as the \"inner loop\" of their design and verification flows. The reason is agentic flows. An agent exploring a design doesn't run a tool once; it runs it hundreds or thousands of times, trying variations, checking results and trying again. That kind of exploration needs tools that can scale without license limits, and open-source EDA provides exactly that, while commercial tools remain the trusted choice for sign-off." },
+            { "type": "p", "text": "So here is what we want to leave you with: if your tools and flows could move as fast as your ideas, imagine what you could build." },
+            { "type": "p", "text": "Here's to 2027, and to building it together." }
+          ]
+        }
+      ]
+    },
     "verified-gates": {
       "title": "From 160 Gates a Day to Verified Gates",
       "subtitle": "The KPIs for chip design look like they are changing. Are they?",
